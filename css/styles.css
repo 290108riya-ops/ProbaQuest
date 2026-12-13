@@ -1,0 +1,619 @@
+/* ==========================================================================
+   ProbaQuest — Light, Whimsical Pastel Redesign
+   Cream/White + Peach, Mint, Lavender, Butter Yellow
+   ========================================================================== */
+
+:root {
+  --bg-cream: #fffdf7;
+  --bg-white: #ffffff;
+  --ink: #2b2d42;
+  --ink-soft: #5c627a;
+
+  --peach: #ffd6c4;
+  --peach-deep: #f9735b;
+  --mint: #c6f6e5;
+  --mint-deep: #10b981;
+  --lavender: #e6ddff;
+  --lavender-deep: #7c5dfa;
+  --butter: #fff3b8;
+  --butter-deep: #eab308;
+  --rose-soft: #ffe0e6;
+  --rose-deep: #e11d48;
+
+  --shadow-soft: 0 10px 28px rgba(43, 45, 66, 0.08);
+  --shadow-pill: 0 4px 12px rgba(43, 45, 66, 0.06);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --font-playful: "Fredoka", "Nunito", "SF Pro Rounded", "Hiragino Maru Gothic ProN", ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-playful);
+  background: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(255, 214, 196, 0.45), transparent 38%),
+    radial-gradient(circle at 90% 18%, rgba(230, 221, 255, 0.48), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(198, 246, 229, 0.45), transparent 45%);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  background: var(--lavender-deep);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus { top: 12px; }
+
+:focus-visible {
+  outline: 3px solid var(--lavender-deep);
+  outline-offset: 2px;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+/* ==========================================================================
+   Lazy Zero-Gravity Floating Toys
+   ========================================================================== */
+
+.float-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floater {
+  position: absolute;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  opacity: 0.28;
+  animation: lazyFloat 14s ease-in-out infinite;
+  user-select: none;
+}
+
+.f1 { top: 12%; left: 6%; animation-duration: 13s; }
+.f2 { top: 22%; right: 8%; animation-duration: 16s; animation-delay: -3s; }
+.f3 { top: 55%; left: 4%; animation-duration: 15s; animation-delay: -6s; }
+.f4 { top: 68%; right: 6%; animation-duration: 17s; animation-delay: -2s; }
+.f5 { top: 84%; left: 16%; animation-duration: 14s; animation-delay: -8s; }
+.f6 { top: 38%; right: 14%; animation-duration: 18s; animation-delay: -5s; }
+.f7 { top: 82%; right: 20%; animation-duration: 15s; animation-delay: -10s; }
+.f8 { top: 8%; left: 46%; animation-duration: 19s; animation-delay: -4s; }
+
+@keyframes lazyFloat {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  33% { transform: translateY(-22px) translateX(10px) rotate(8deg); }
+  66% { transform: translateY(12px) translateX(-10px) rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floater { animation: none; }
+}
+
+/* ==========================================================================
+   Top Bar
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 253, 247, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(43, 45, 66, 0.06);
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.brand-dice {
+  font-size: 1.65rem;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.brand-btn:hover .brand-dice {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-pill {
+  background: var(--butter);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: var(--shadow-pill);
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(43, 45, 66, 0.08);
+  background: var(--bg-white);
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-pill);
+  transition: transform 0.2s ease;
+}
+
+.icon-btn:hover { transform: scale(1.08); }
+
+/* ==========================================================================
+   Main Container & Buttons
+   ========================================================================== */
+
+.main-container {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 26px 18px 52px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: var(--shadow-pill);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(0.98);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+.btn-lg { padding: 15px 30px; font-size: 1.12rem; }
+
+.btn-peach { background: var(--peach); }
+.btn-mint { background: var(--mint); }
+.btn-lavender { background: var(--lavender); }
+.btn-butter { background: var(--butter); }
+.btn-white { background: var(--bg-white); border: 2px solid rgba(43, 45, 66, 0.1); }
+
+/* ==========================================================================
+   Home Hero, 3 Objectives, 3 Mini-Lessons
+   ========================================================================== */
+
+.hero-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  margin-bottom: 26px;
+  border: 2px solid rgba(43, 45, 66, 0.05);
+}
+
+.hero-mascot {
+  display: inline-block;
+  font-size: 3.1rem;
+  animation: gentleBounce 3.2s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.hero-card h1 {
+  margin: 8px 0 8px;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.hero-sub {
+  margin: 0 auto 20px;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+  max-width: 44ch;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.pastel-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.pastel-card:hover { transform: translateY(-3px); }
+.card-peach { background: linear-gradient(155deg, #fff5f0, var(--peach)); }
+.card-lavender { background: linear-gradient(155deg, #f7f4ff, var(--lavender)); }
+.card-mint { background: linear-gradient(155deg, #f0fdf8, var(--mint)); }
+.card-butter { background: linear-gradient(155deg, #fffdf0, var(--butter)); }
+
+.card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-white);
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-pill);
+}
+
+.pastel-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+}
+
+.pastel-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.lesson-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  border: 2px solid rgba(43, 45, 66, 0.05);
+}
+
+.lesson-emoji {
+  font-size: 1.75rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.lesson-card p {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.formula-chip {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--butter);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Snappy Practice Flow (1 Question Per Screen)
+   ========================================================================== */
+
+.practice-shell {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.practice-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-white);
+  border-radius: 999px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-pill);
+  margin-bottom: 18px;
+}
+
+.hearts-bar {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+.step-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(43, 45, 66, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.step-dot.active {
+  background: var(--lavender-deep);
+  transform: scale(1.25);
+}
+
+.step-dot.done-ok { background: var(--mint-deep); }
+.step-dot.done-miss { background: var(--peach-deep); }
+
+.practice-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  animation: cardPop 0.25s ease;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.visual-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-cream);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 14px 0 18px;
+  border: 2px dashed rgba(43, 45, 66, 0.12);
+  min-height: 76px;
+}
+
+.marble {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: inset -3px -4px 7px rgba(0, 0, 0, 0.2), inset 3px 3px 6px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(43, 45, 66, 0.15);
+}
+
+.marble.red { background: radial-gradient(circle at 30% 30%, #ff9a9e, #f43f5e); }
+.marble.blue { background: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6); }
+.marble.green { background: radial-gradient(circle at 30% 30%, #86efac, #10b981); }
+
+.marble.celebrate-bounce {
+  animation: marbleCelebrate 0.65s ease infinite alternate;
+}
+
+@keyframes marbleCelebrate {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-12px) scale(1.12); }
+}
+
+.mini-card {
+  width: 50px;
+  height: 70px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: var(--shadow-pill);
+}
+
+.mini-card.red { color: #e11d48; }
+
+.toy-badge {
+  background: var(--butter);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.q-prompt {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.step-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--lavender);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.big-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.big-tap-btn {
+  padding: 16px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(43, 45, 66, 0.08);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--ink);
+  box-shadow: var(--shadow-pill);
+  transition: transform 0.16s ease;
+}
+
+.big-tap-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.big-tap-btn.ind { background: var(--mint); }
+.big-tap-btn.dep { background: var(--peach); }
+
+.frac-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.frac-input {
+  width: 150px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(43, 45, 66, 0.14);
+  background: var(--bg-cream);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+.frac-input:focus {
+  border-color: var(--lavender-deep);
+  outline: none;
+  background: #ffffff;
+}
+
+.feedback-pill {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.98rem;
+  font-weight: 700;
+  animation: cardPop 0.2s ease;
+}
+
+.feedback-pill.ok {
+  background: var(--mint);
+  color: #064e3b;
+}
+
+.feedback-pill.almost {
+  background: var(--rose-soft);
+  color: #881337;
+}
+
+.hint-pill {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--butter);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .big-choice-row { grid-template-columns: 1fr; }
+  .hero-card { padding: 24px 18px; }
+}

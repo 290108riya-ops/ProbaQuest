@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProbaQuest — Snappy Probability Practice</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Lazy zero-gravity floating background toys -->
+  <div class="float-bg" aria-hidden="true">
+    <span class="floater f1">🔴</span>
+    <span class="floater f2">🎲</span>
+    <span class="floater f3">🪙</span>
+    <span class="floater f4">🃏</span>
+    <span class="floater f5">🔵</span>
+    <span class="floater f6">🟢</span>
+    <span class="floater f7">🎲</span>
+    <span class="floater f8">🪙</span>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="nav-home" aria-label="ProbaQuest Home">
+        <span class="brand-dice" aria-hidden="true">🎲</span>
+        <span class="brand-title">ProbaQuest</span>
+      </button>
+
+      <div class="topbar-right">
+        <div class="stat-pill" title="Points earned">
+          <span aria-hidden="true">⭐</span>
+          <strong id="top-xp">0</strong>
+          <span class="stat-label">pts</span>
+        </div>
+        <button type="button" class="btn btn-mint btn-sm" id="nav-practice">Play 5 Qs</button>
+        <button type="button" class="icon-btn" id="btn-sound-toggle" aria-label="Toggle sound effects (currently muted)" aria-pressed="false" title="Sound (off by default)">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container" tabindex="-1"></main>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/math-utils.js"></script>
+  <script defer src="js/audio-confetti.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/question-bank.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
